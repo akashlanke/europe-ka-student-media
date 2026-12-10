@@ -1,7 +1,7 @@
 import os, subprocess, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
-TT = os.environ.get("TTS_DIR", os.path.expanduser("~/tts/"))
+TT = "/tmp/claude-0/s/239582977356/scratchpad/tts/"
 SR = 24000
 
 def music_bed(N):
@@ -30,17 +30,19 @@ def music_bed(N):
     music /= (np.abs(music).max() + 1e-6)
     return music * np.minimum(1, tt / 1.0) * np.minimum(1, (tt[-1] - tt) / 1.2)
 
-def build(make, CHUNKS, outname, voice="hm_omega", speed=1.1):
+def build(make, CHUNKS, outname, voice="hm_omega", speed=1.1, gap_s=0.28):
     k = Kokoro(TT + "kokoro.onnx", TT + "voices.bin")
     parts = []
     for scene, chunks in zip(make.SCENES, CHUNKS):
         t = 0.25
         audio = np.zeros(int(SR * t), dtype=np.float32)
-        for line, els in chunks:
+        for ch in chunks:
+            line, els = ch[0], ch[1]
+            sp = ch[2] if len(ch) > 2 else speed
             for e in els: scene["els"][e]["t"] = t
-            s, sr = k.create(line, voice=voice, speed=speed, lang="hi")
-            gap = np.zeros(int(SR * 0.16), dtype=np.float32)
-            audio = np.concatenate([audio, s.astype(np.float32), gap]); t += len(s) / SR + 0.16
+            s, sr = k.create(line, voice=voice, speed=sp, lang="hi")
+            gap = np.zeros(int(SR * gap_s), dtype=np.float32)
+            audio = np.concatenate([audio, s.astype(np.float32), gap]); t += len(s) / SR + gap_s
         dur = round((t + 0.4) * make.FPS) / make.FPS
         scene["dur"] = dur
         audio = np.concatenate([audio, np.zeros(int(SR * dur) - len(audio), dtype=np.float32)])
