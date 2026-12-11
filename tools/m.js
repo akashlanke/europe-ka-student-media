@@ -22,9 +22,9 @@ const memes={
 <div style="padding:130px 70px 0;font-size:56px;font-weight:700;line-height:1.25">Every international student in their first month:</div>
 <div style="margin:70px auto 0;width:860px;background:rgba(255,255,255,.08);border:3px solid #FF7A3D;border-radius:40px;padding:50px">
 <div style="font-size:60px;font-weight:500">Coffee: <b style="color:#FF7A3D">€3</b></div>
-<div style="font-size:44px;opacity:.85;margin-top:24px">= ₹300 se zyada?! ☕😳</div>
+<div style="font-size:44px;opacity:.85;margin-top:24px">= lagbhag ₹300?! ☕😳</div>
 <div style="font-size:60px;font-weight:500;margin-top:50px">Bus ticket: <b style="color:#FF7A3D">€2</b></div>
-<div style="font-size:44px;opacity:.85;margin-top:24px">= ₹200+ 🚌😭</div></div>
+<div style="font-size:44px;opacity:.85;margin-top:24px">= lagbhag ₹200! 🚌😭</div></div>
 <div style="margin-top:70px;font-size:50px;font-weight:700">"Main paidal hi chala jaata hoon" 🚶‍♂️</div>${wm('#fff')}</body>`,
 "Meme 3 expectation reality":`${base}<body style="background:#fff;color:#0C1A40">
 <div style="display:flex;height:1150px">
