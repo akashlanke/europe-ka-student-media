@@ -5,6 +5,7 @@ YT = "https://www.youtube.com/channel/UC1thGdVQ9_O_EsKG-ZmISYg"
 IG = "https://www.instagram.com/europe_ka_student/"
 
 VIDEOS = [  # newest first
+    ("DCsJC0PjZpA", "DSU scholarship in Italy: the full guide for non-EU students", "Who can apply, how much you get, documents and deadlines."),
     ("AAIPyT9IUFE", "DSU scholarship in Italy: up to €7,000 a year", "Regional, income-based support that non-EU students can get too."),
     ("JzQ7V8I-cus", "Working while studying: Italy vs Germany", "How many hours a week students can legally work."),
     ("alqccrcB40c", "Erasmus Mundus: €1,400 a month + no tuition", "The EU's fully funded joint Master's, explained."),
@@ -53,7 +54,7 @@ def page(name, key, title, desc, body):
     open(name, "w").write(html)
 
 
-THUMBS = {"AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
+THUMBS = {"DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
 
 
 def thumb(vid):
