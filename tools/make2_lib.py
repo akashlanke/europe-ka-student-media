@@ -1,7 +1,7 @@
 import os, subprocess, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 
-TT = "/tmp/claude-0/s/239582977356/scratchpad/tts/"
+TT = os.environ.get("TTS_DIR", os.path.expanduser("~/tts/"))
 SR = 24000
 
 def music_bed(N):

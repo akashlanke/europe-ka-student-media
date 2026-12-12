@@ -2,8 +2,7 @@ import subprocess, sys, os, math
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-OUT = os.environ.get("OUT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build"))
-os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get("OUT_DIR", os.path.dirname(os.path.abspath(__file__)))
 FD = "/usr/share/fonts/truetype/google-fonts/"
 def F(w, s): return ImageFont.truetype(FD + f"Poppins-{w}.ttf", s)
 
@@ -37,6 +36,21 @@ def blend(c, a):
 
 TOTAL = None
 
+_EMO = {}
+def emoji_img(ch, size):
+    k = (ch, size)
+    if k not in _EMO:
+        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((10, 10), ch, font=f, embedded_color=True)
+        im = im.crop(im.getbbox()).resize((size, size), Image.LANCZOS)
+        sh = Image.new("RGBA", (size + 60, size + 60), (0, 0, 0, 0))
+        from PIL import ImageFilter
+        shadow = Image.new("RGBA", im.size, (0, 0, 0, 120)); shadow.putalpha(im.getchannel("A").point(lambda v: int(v * .5)))
+        sh.alpha_composite(shadow, (40, 50)); sh = sh.filter(ImageFilter.GaussianBlur(14)); sh.alpha_composite(im, (30, 20))
+        _EMO[k] = sh
+    return _EMO[k]
+
 def draw_text_c(layer, text, font, color, y, alpha):
     d = ImageDraw.Draw(layer)
     w = d.textlength(text, font=font)
@@ -57,9 +71,20 @@ def frame(scene, t, gt):
         if kind == "text":
             txt = el["text"]
             if callable(txt): txt = txt(t)
-            draw_text_c(layer, txt, el["font"], el.get("color", WHITE), el["y"] + dy, a)
+            if "x" in el:
+                d.text((el["x"], el["y"] + dy), txt, font=el["font"], fill=el.get("color", WHITE) + (int(255 * a),))
+            elif "cx" in el:
+                tw = d.textlength(txt, font=el["font"])
+                d.text((el["cx"] - tw / 2, el["y"] + dy), txt, font=el["font"], fill=el.get("color", WHITE) + (int(255 * a),))
+            else:
+                draw_text_c(layer, txt, el["font"], el.get("color", WHITE), el["y"] + dy, a)
+        elif kind == "emoji":
+            em = emoji_img(el["char"], el.get("size", 260))
+            bob = math.sin((gt + el.get("phase", 0)) * 1.6) * 14
+            em2 = em.copy(); em2.putalpha(em.getchannel("A").point(lambda v: int(v * a)))
+            layer.alpha_composite(em2, (int(el["x"] - em.width / 2), int(el["y"] + dy + bob)))
         elif kind == "card":
-            x0, x1, y0 = 90, W - 90, el["y"] + dy
+            x0, x1, y0 = el.get("x0", 90), el.get("x1", W - 90), el["y"] + dy
             h = el.get("h", 180)
             d.rounded_rectangle([x0, y0, x1, y0 + h], 36, fill=(255, 255, 255, int(28 * a)),
                                 outline=YEL + (int(200 * a),), width=4)
@@ -74,7 +99,7 @@ def frame(scene, t, gt):
             d.text((tx, y0 + 34), el["title"], font=F("Bold", 58), fill=WHITE + (int(255 * a),))
             d.text((tx, y0 + 108), el["sub"], font=F("Regular", 38), fill=MUTED + (int(255 * a),))
         elif kind == "row":
-            x0, x1, y0, h = 90, W - 90, el["y"] + dy, 112
+            x0, x1, y0, h = el.get("x0", 90), el.get("x1", W - 90), el["y"] + dy, 112
             hl = el.get("hl", False)
             d.rounded_rectangle([x0, y0, x1, y0 + h], 28,
                                 fill=(YEL + (int(235 * a),)) if hl else (255, 255, 255, int(28 * a)),
@@ -102,8 +127,8 @@ def frame(scene, t, gt):
     layer.paste(LOGO, (70, 104), LOGO)
     d.text((168, 120), "EUROPE KA STUDENT", font=F("Bold", 40), fill=WHITE + (235,))
     d.rectangle([168, 178, 300, 184], fill=YEL + (230,))
-    d.rounded_rectangle([70, 1780, W - 70, 1792], 6, fill=(255, 255, 255, 50))
-    d.rounded_rectangle([70, 1780, 70 + (W - 140) * gt / TOTAL, 1792], 6, fill=YEL + (255,))
+    d.rounded_rectangle([70, H - 140, W - 70, H - 128], 6, fill=(255, 255, 255, 50))
+    d.rounded_rectangle([70, H - 140, 70 + (W - 140) * gt / TOTAL, H - 128], 6, fill=YEL + (255,))
     img.alpha_composite(layer)
     return img.convert("RGB")
 
