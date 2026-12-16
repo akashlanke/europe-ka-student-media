@@ -5,6 +5,7 @@ YT = "https://www.youtube.com/channel/UC1thGdVQ9_O_EsKG-ZmISYg"
 IG = "https://www.instagram.com/europe_ka_student/"
 
 VIDEOS = [  # newest first
+    ("vrsLFZXsYhI", "Universitaly pre-enrolment: the step you cannot skip for an Italian visa", "The 6 steps from admission to Type D visa, documents and mistakes to avoid."),
     ("7eucqFyGc5M", "Study in Europe cost: myth vs reality (Germany & Italy)", "Tuition, living costs, scholarships and the hidden costs to budget for."),
     ("y4itEweadao", "Part-time work while studying: Italy vs Germany rules", "Weekly limits, the jobs students get, how to find one and 3 mistakes to avoid."),
     ("DCsJC0PjZpA", "DSU scholarship in Italy: the full guide for non-EU students", "Who can apply, how much you get, documents and deadlines."),
@@ -56,7 +57,7 @@ def page(name, key, title, desc, body):
     open(name, "w").write(html)
 
 
-THUMBS = {"7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
+THUMBS = {"vrsLFZXsYhI": "covers/thumb-universitaly-long.jpg", "7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
 
 
 def thumb(vid):
