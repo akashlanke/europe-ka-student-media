@@ -5,6 +5,7 @@ YT = "https://www.youtube.com/channel/UC1thGdVQ9_O_EsKG-ZmISYg"
 IG = "https://www.instagram.com/europe_ka_student/"
 
 VIDEOS = [  # newest first
+    ("ifPX5IcmVdw", "Politecnico di Milano 2027: Design & Architecture MSc deadline", "Application window, fee, documents, fees and the steps after admission."),
     ("bPZ52iNwzPQ", "Arriving in Italy: the first 8 days checklist", "Permesso di soggiorno, codice fiscale, SIM, bank, enrolment and SSN health registration."),
     ("a9p9_R9sq2A", "Germany blocked account 2026: how much for a student visa?", "How the blocked account works, the amount, monthly payout and mistakes to avoid."),
     ("vrsLFZXsYhI", "Universitaly pre-enrolment: the step you cannot skip for an Italian visa", "The 6 steps from admission to Type D visa, documents and mistakes to avoid."),
@@ -59,7 +60,7 @@ def page(name, key, title, desc, body):
     open(name, "w").write(html)
 
 
-THUMBS = {"bPZ52iNwzPQ": "covers/thumb-italy-first-week-long.jpg", "a9p9_R9sq2A": "covers/thumb-blocked-account-long.jpg", "vrsLFZXsYhI": "covers/thumb-universitaly-long.jpg", "7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
+THUMBS = {"ifPX5IcmVdw": "covers/thumb-polimi-alert-long.jpg", "bPZ52iNwzPQ": "covers/thumb-italy-first-week-long.jpg", "a9p9_R9sq2A": "covers/thumb-blocked-account-long.jpg", "vrsLFZXsYhI": "covers/thumb-universitaly-long.jpg", "7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
 
 
 def thumb(vid):
