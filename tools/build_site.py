@@ -5,6 +5,7 @@ YT = "https://www.youtube.com/channel/UC1thGdVQ9_O_EsKG-ZmISYg"
 IG = "https://www.instagram.com/europe_ka_student/"
 
 VIDEOS = [  # newest first
+    ("btylpbaNPKM", "Invest Your Talent in Italy: €10,800 government scholarship", "Who can apply, which courses, the internship and when the call opens."),
     ("BwJcy4bOK7s", "Erasmus Mundus 2027: free Master's in Europe + €1,400 a month", "Who can apply, how to apply, documents and mistakes to avoid."),
     ("ifPX5IcmVdw", "Politecnico di Milano 2027: Design & Architecture MSc deadline", "Application window, fee, documents, fees and the steps after admission."),
     ("bPZ52iNwzPQ", "Arriving in Italy: the first 8 days checklist", "Permesso di soggiorno, codice fiscale, SIM, bank, enrolment and SSN health registration."),
@@ -61,7 +62,7 @@ def page(name, key, title, desc, body):
     open(name, "w").write(html)
 
 
-THUMBS = {"BwJcy4bOK7s": "covers/thumb-erasmus-long.jpg", "ifPX5IcmVdw": "covers/thumb-polimi-alert-long.jpg", "bPZ52iNwzPQ": "covers/thumb-italy-first-week-long.jpg", "a9p9_R9sq2A": "covers/thumb-blocked-account-long.jpg", "vrsLFZXsYhI": "covers/thumb-universitaly-long.jpg", "7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
+THUMBS = {"btylpbaNPKM": "covers/thumb-invest-talent-long.jpg", "BwJcy4bOK7s": "covers/thumb-erasmus-long.jpg", "ifPX5IcmVdw": "covers/thumb-polimi-alert-long.jpg", "bPZ52iNwzPQ": "covers/thumb-italy-first-week-long.jpg", "a9p9_R9sq2A": "covers/thumb-blocked-account-long.jpg", "vrsLFZXsYhI": "covers/thumb-universitaly-long.jpg", "7eucqFyGc5M": "covers/thumb-myth-buster-long.jpg", "y4itEweadao": "covers/thumb-work-hours-youtube.jpg", "DCsJC0PjZpA": "covers/thumb-dsu-long.jpg", "AAIPyT9IUFE": "covers/cover-dsu-reel-3d.jpg", "JzQ7V8I-cus": "covers/thumb-work-hours-youtube.jpg", "alqccrcB40c": "thumbnails/erasmus-mundus.png"}
 
 
 def thumb(vid):
